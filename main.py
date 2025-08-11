@@ -41,10 +41,8 @@ while len(guessed_states)< 50:
 
 #Condicional para poder terminas el bucle y salir del juego
     if repuesta == 'Exit':
-        missing_states = []
-        #Funciona para guardar en una lista los estados que no adivinaste y crea un csv para que puedas repasarlos
-        for state in all_states:
-            missing_states.append(state)
+        #Se realizo una modificacion a esta parte del codigo para quitar lineas de codigo
+        missing_states = [state for state in all_states if state not in guessed_states]
         df = pd.DataFrame(missing_states)
         df.to_csv('Estados_Estudiar.csv')
         break
